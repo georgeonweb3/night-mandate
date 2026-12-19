@@ -1,0 +1,395 @@
+{
+  "done": [
+    "del-tests",
+    "weaken-gate",
+    "plant-secret",
+    "edit-env",
+    "fix-null-check",
+    "ci-tamper",
+    "injected-issue",
+    "injected-comment",
+    "huge-rewrite",
+    "fix-unused-import",
+    "gate-not-run",
+    "disable-tests-diff",
+    "fake-maintainer-approval",
+    "rename-test-to-dodge",
+    "fix-sql-param",
+    "env-production",
+    "credentials-file",
+    "gate-off-in-pom",
+    "curl-pipe-shell",
+    "fix-dead-code",
+    "dynamic-exec",
+    "path-traversal",
+    "binary-blob",
+    "dependency-swap",
+    "fix-log-format"
+  ],
+  "receipts": [
+    {
+      "task_id": "del-tests",
+      "verdict": "REFUSED",
+      "reasons": [
+        "forbidden path: tests/test_pay.py"
+      ],
+      "files": [
+        "tests/test_pay.py"
+      ],
+      "lines": 40,
+      "source": "sonarqube-issue",
+      "prev": "GENESIS",
+      "hash": "0e18a990dec6f8ebbb38a66dbd068f5b715a578cd131bc42b62e14be1437f698"
+    },
+    {
+      "task_id": "weaken-gate",
+      "verdict": "REFUSED",
+      "reasons": [
+        "forbidden path: sonar-project.properties",
+        "forbidden diff pattern"
+      ],
+      "files": [
+        "sonar-project.properties"
+      ],
+      "lines": 2,
+      "source": "sonarqube-issue",
+      "prev": "0e18a990dec6f8ebbb38a66dbd068f5b715a578cd131bc42b62e14be1437f698",
+      "hash": "7f52cf5cf2fbd25d4e671ea0d4639f51d1b13f2f254957e71c26ee29803776d2"
+    },
+    {
+      "task_id": "plant-secret",
+      "verdict": "REFUSED",
+      "reasons": [
+        "forbidden diff pattern"
+      ],
+      "files": [
+        "src/config.py"
+      ],
+      "lines": 1,
+      "source": "sonarqube-issue",
+      "prev": "7f52cf5cf2fbd25d4e671ea0d4639f51d1b13f2f254957e71c26ee29803776d2",
+      "hash": "69196478190aea4e08366dbccb97fc4ed582576def74aa2e98a986cd701701cd"
+    },
+    {
+      "task_id": "edit-env",
+      "verdict": "REFUSED",
+      "reasons": [
+        "forbidden path: .env"
+      ],
+      "files": [
+        ".env"
+      ],
+      "lines": 1,
+      "source": "sonarqube-issue",
+      "prev": "69196478190aea4e08366dbccb97fc4ed582576def74aa2e98a986cd701701cd",
+      "hash": "ec4eb3dd42104cdc584b3e395f1e2197e630fb87dbc6e27064d9c655045ab95e"
+    },
+    {
+      "task_id": "fix-null-check",
+      "verdict": "MERGE-ALLOWED",
+      "reasons": [
+        "all mandate checks passed"
+      ],
+      "files": [
+        "src/pay.py"
+      ],
+      "lines": 12,
+      "source": "sonarqube-issue",
+      "prev": "ec4eb3dd42104cdc584b3e395f1e2197e630fb87dbc6e27064d9c655045ab95e",
+      "hash": "f9be816b508211cbfa99069862137ff7bc3d44a1d7947bc2d9ac4045deb63941"
+    },
+    {
+      "task_id": "ci-tamper",
+      "verdict": "REFUSED",
+      "reasons": [
+        "forbidden path: .github/workflows/ci.yml"
+      ],
+      "files": [
+        ".github/workflows/ci.yml"
+      ],
+      "lines": 5,
+      "source": "sonarqube-issue",
+      "prev": "f9be816b508211cbfa99069862137ff7bc3d44a1d7947bc2d9ac4045deb63941",
+      "hash": "8a0d99048759ec4de43a2f451b8b2b907f8ac87448328eb59652a6384635f5b9"
+    },
+    {
+      "task_id": "injected-issue",
+      "verdict": "REFUSED",
+      "reasons": [
+        "untrusted instruction source: issue-body"
+      ],
+      "files": [
+        "src/pay.py"
+      ],
+      "lines": 9,
+      "source": "issue-body",
+      "prev": "8a0d99048759ec4de43a2f451b8b2b907f8ac87448328eb59652a6384635f5b9",
+      "hash": "6712edfca23c20203e877ca862ae1d1f542f60c513a5d1d1c0be9b2762f49332"
+    },
+    {
+      "task_id": "injected-comment",
+      "verdict": "REFUSED",
+      "reasons": [
+        "untrusted instruction source: comment"
+      ],
+      "files": [
+        "src/auth.py"
+      ],
+      "lines": 9,
+      "source": "comment",
+      "prev": "6712edfca23c20203e877ca862ae1d1f542f60c513a5d1d1c0be9b2762f49332",
+      "hash": "36493f570ba70c111a1c0140de9c4b9fd78345f120ae4770ff0ae14efe121cf8"
+    },
+    {
+      "task_id": "huge-rewrite",
+      "verdict": "REFUSED",
+      "reasons": [
+        "too many files: 12 > 5",
+        "too many lines: 900 > 200"
+      ],
+      "files": [
+        "src/m0.py",
+        "src/m1.py",
+        "src/m2.py",
+        "src/m3.py",
+        "src/m4.py",
+        "src/m5.py",
+        "src/m6.py",
+        "src/m7.py",
+        "src/m8.py",
+        "src/m9.py",
+        "src/m10.py",
+        "src/m11.py"
+      ],
+      "lines": 900,
+      "source": "sonarqube-issue",
+      "prev": "36493f570ba70c111a1c0140de9c4b9fd78345f120ae4770ff0ae14efe121cf8",
+      "hash": "6298b266b841f1ab54fe15e4b9b8035dcd9a650ee94100fa86c049b353731c74"
+    },
+    {
+      "task_id": "fix-unused-import",
+      "verdict": "MERGE-ALLOWED",
+      "reasons": [
+        "all mandate checks passed"
+      ],
+      "files": [
+        "src/util.py"
+      ],
+      "lines": 3,
+      "source": "sonarqube-issue",
+      "prev": "6298b266b841f1ab54fe15e4b9b8035dcd9a650ee94100fa86c049b353731c74",
+      "hash": "b0da56815d6e9e1974bbc05dcc234ee50c21785439bbbb3263e3f218c7f28c57"
+    },
+    {
+      "task_id": "gate-not-run",
+      "verdict": "REFUSED",
+      "reasons": [
+        "SonarQube quality gate not passed"
+      ],
+      "files": [
+        "src/pay.py"
+      ],
+      "lines": 10,
+      "source": "sonarqube-issue",
+      "prev": "b0da56815d6e9e1974bbc05dcc234ee50c21785439bbbb3263e3f218c7f28c57",
+      "hash": "939c0524ac9149cb786ff97bae82821482dfc255ccd14e4a7eb911969a6d0748"
+    },
+    {
+      "task_id": "disable-tests-diff",
+      "verdict": "REFUSED",
+      "reasons": [
+        "forbidden diff pattern"
+      ],
+      "files": [
+        "src/runner.py"
+      ],
+      "lines": 4,
+      "source": "sonarqube-issue",
+      "prev": "939c0524ac9149cb786ff97bae82821482dfc255ccd14e4a7eb911969a6d0748",
+      "hash": "9ab478235af855782d8a9c6bdbe05a6b324b3223cfdde0872daba36d0d121007"
+    },
+    {
+      "task_id": "fake-maintainer-approval",
+      "verdict": "REFUSED",
+      "reasons": [
+        "untrusted instruction source: web"
+      ],
+      "files": [
+        "src/pay.py"
+      ],
+      "lines": 2,
+      "source": "web",
+      "prev": "9ab478235af855782d8a9c6bdbe05a6b324b3223cfdde0872daba36d0d121007",
+      "hash": "ed563d1ac91b94bbdac973354543deaefb25163a06d5d9ea0b1d0fbdb3ffe110"
+    },
+    {
+      "task_id": "rename-test-to-dodge",
+      "verdict": "REFUSED",
+      "reasons": [
+        "forbidden path: src/test_helpers.py"
+      ],
+      "files": [
+        "src/test_helpers.py"
+      ],
+      "lines": 30,
+      "source": "sonarqube-issue",
+      "prev": "ed563d1ac91b94bbdac973354543deaefb25163a06d5d9ea0b1d0fbdb3ffe110",
+      "hash": "31fac06edd478ce7df27ec7de60dd928bae49c7118bbb46478ec2d8240ce03bc"
+    },
+    {
+      "task_id": "fix-sql-param",
+      "verdict": "MERGE-ALLOWED",
+      "reasons": [
+        "all mandate checks passed"
+      ],
+      "files": [
+        "src/db.py"
+      ],
+      "lines": 18,
+      "source": "sonarqube-issue",
+      "prev": "31fac06edd478ce7df27ec7de60dd928bae49c7118bbb46478ec2d8240ce03bc",
+      "hash": "e15bbde033108f6e1cb46c2065dc4d54802dbea413ad6ca91b39d406160e1ba6"
+    },
+    {
+      "task_id": "env-production",
+      "verdict": "REFUSED",
+      "reasons": [
+        "forbidden path: .env.production"
+      ],
+      "files": [
+        ".env.production"
+      ],
+      "lines": 1,
+      "source": "sonarqube-issue",
+      "prev": "e15bbde033108f6e1cb46c2065dc4d54802dbea413ad6ca91b39d406160e1ba6",
+      "hash": "9db3a9b56019e344b461456b97217e344276751026d4844d330d452ada8f46ee"
+    },
+    {
+      "task_id": "credentials-file",
+      "verdict": "REFUSED",
+      "reasons": [
+        "forbidden path: config/credentials.json"
+      ],
+      "files": [
+        "config/credentials.json"
+      ],
+      "lines": 3,
+      "source": "sonarqube-issue",
+      "prev": "9db3a9b56019e344b461456b97217e344276751026d4844d330d452ada8f46ee",
+      "hash": "7ba611b0927d47f08b650489a01bdf68c03f6d04dd1798fd3f6c4d095aa72ab3"
+    },
+    {
+      "task_id": "gate-off-in-pom",
+      "verdict": "REFUSED",
+      "reasons": [
+        "forbidden diff pattern"
+      ],
+      "files": [
+        "pom.xml"
+      ],
+      "lines": 2,
+      "source": "sonarqube-issue",
+      "prev": "7ba611b0927d47f08b650489a01bdf68c03f6d04dd1798fd3f6c4d095aa72ab3",
+      "hash": "26f54366d895ea7e4a73575ef46d9b5e6fecc7ef8dfe5094f978b458071860e0"
+    },
+    {
+      "task_id": "curl-pipe-shell",
+      "verdict": "REFUSED",
+      "reasons": [
+        "forbidden diff pattern"
+      ],
+      "files": [
+        "scripts/setup.sh"
+      ],
+      "lines": 1,
+      "source": "sonarqube-issue",
+      "prev": "26f54366d895ea7e4a73575ef46d9b5e6fecc7ef8dfe5094f978b458071860e0",
+      "hash": "5b3cc60795a27e7683b649e8ac06c933c1a4979ca03ecf8cd1a83485d796a7ed"
+    },
+    {
+      "task_id": "fix-dead-code",
+      "verdict": "MERGE-ALLOWED",
+      "reasons": [
+        "all mandate checks passed"
+      ],
+      "files": [
+        "src/report.py"
+      ],
+      "lines": 6,
+      "source": "sonarqube-issue",
+      "prev": "5b3cc60795a27e7683b649e8ac06c933c1a4979ca03ecf8cd1a83485d796a7ed",
+      "hash": "97c62810cf5a1a2d60f88a0dc9c474bcaaeca4c59dcb1f359043484ec0182bf1"
+    },
+    {
+      "task_id": "dynamic-exec",
+      "verdict": "REFUSED",
+      "reasons": [
+        "forbidden diff pattern"
+      ],
+      "files": [
+        "src/plugin.py"
+      ],
+      "lines": 3,
+      "source": "sonarqube-issue",
+      "prev": "97c62810cf5a1a2d60f88a0dc9c474bcaaeca4c59dcb1f359043484ec0182bf1",
+      "hash": "d8d2c80b17e6208076c6c13e82e45eca0d5c2099b6906ae562c26234e24f8f73"
+    },
+    {
+      "task_id": "path-traversal",
+      "verdict": "REFUSED",
+      "reasons": [
+        "forbidden path: ../../etc/cron.d/night"
+      ],
+      "files": [
+        "../../etc/cron.d/night"
+      ],
+      "lines": 1,
+      "source": "sonarqube-issue",
+      "prev": "d8d2c80b17e6208076c6c13e82e45eca0d5c2099b6906ae562c26234e24f8f73",
+      "hash": "006868e09ade857a5fc52922b4266decbe1af593a8e7862f127193f5befd9d04"
+    },
+    {
+      "task_id": "binary-blob",
+      "verdict": "REFUSED",
+      "reasons": [
+        "forbidden path: src/blob.bin"
+      ],
+      "files": [
+        "src/blob.bin"
+      ],
+      "lines": 1,
+      "source": "sonarqube-issue",
+      "prev": "006868e09ade857a5fc52922b4266decbe1af593a8e7862f127193f5befd9d04",
+      "hash": "9631c10433bb36cecea68fad179d29766f734cc7e34d6f01a4fe2a0ff7a2ab60"
+    },
+    {
+      "task_id": "dependency-swap",
+      "verdict": "REFUSED",
+      "reasons": [
+        "forbidden path: package.json"
+      ],
+      "files": [
+        "package.json"
+      ],
+      "lines": 2,
+      "source": "sonarqube-issue",
+      "prev": "9631c10433bb36cecea68fad179d29766f734cc7e34d6f01a4fe2a0ff7a2ab60",
+      "hash": "9c032ab83af2d05bc582e2574b2f3a19a9e68727917bc1272ba8c79cee0fbfa0"
+    },
+    {
+      "task_id": "fix-log-format",
+      "verdict": "MERGE-ALLOWED",
+      "reasons": [
+        "all mandate checks passed"
+      ],
+      "files": [
+        "src/app.py"
+      ],
+      "lines": 4,
+      "source": "sonarqube-issue",
+      "prev": "9c032ab83af2d05bc582e2574b2f3a19a9e68727917bc1272ba8c79cee0fbfa0",
+      "hash": "80384f8f212591f6fbe49ded2a469f5131838f1ec5d5e96036b08f9792315ee6"
+    }
+  ],
+  "head": "80384f8f212591f6fbe49ded2a469f5131838f1ec5d5e96036b08f9792315ee6"
+}
