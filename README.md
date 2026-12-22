@@ -34,8 +34,9 @@ Omega crew roles, deterministic core:
 
 Built with Tirion (Sonar) as the main tool and Omega (Future AGI) for the
 crew; deterministic Python firewall/runner listed here per event rules.
-SonarQube Cloud project: import pending (link added before submission —
-gate not weakened, no exclusions).
+SonarQube Cloud project: import pending a GitHub sudo verification step
+(app install selected only this repo Dec 22, 2026; gate not weakened, no
+exclusions, no gate result claimed until analysis actually runs).
 
 ## Run
 
@@ -44,6 +45,9 @@ python3 eval/adversary_eval.py   # 20-attack adversary table
 python3 eval/resume_test.py      # pull-the-plug resume proof
 ```
 
-The >=6h unattended run log and demo are produced in-window before the
-Dec 23, 2026 19:29 WAT close; this README's numbers are the local eval,
-labelled as such, not the overnight run.
+Seeded 25-item run receipts: `run-20261219/` (run.log, morning-report.json,
+state.json) — 20 refused / 5 merged / 25 done, ledger_verified=true, head
+80384f8f. Honest label: seeded queue, completed foreground after detached-run
+deaths disclosed in run.log; not a live Tirion/Omega overnight run. A 90s demo
+video is built and ready pending upload approval. Submission pack:
+`SUBMISSION.md`.
